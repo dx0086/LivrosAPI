@@ -22,6 +22,7 @@ public class LoginController : ControllerBase
         _configuration = config;
     }
 
+    [HttpPost]
     public IActionResult Login(LoginViewModel login)
     {
         try
