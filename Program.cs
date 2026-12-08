@@ -39,6 +39,13 @@ builder.Services.AddOpenApi(opcoes =>
 {
     opcoes.AddDocumentTransformer((documento, contexto, cancelar) =>
     {
+        documento.Info = new OpenApiInfo
+        {
+            Title = "LivrosAPI - Sistema Chapter",
+            Version = "v1",
+            Description = "API RESTful para gerenciamento de acervo de livros e autenticação de usuários via JWT."
+        };
+
         documento.Components ??= new OpenApiComponents();
         documento.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
         documento.Components.SecuritySchemes["Bearer"] =  new OpenApiSecurityScheme

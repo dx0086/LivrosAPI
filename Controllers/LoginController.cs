@@ -7,10 +7,11 @@ using LivrosAPI.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 
-namespace LivroApPI.controllers;
+namespace LivrosAPI.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Produces("application/json")]
 public class LoginController : ControllerBase
 {
     private readonly UsuarioRepository _usuarioRepository;
@@ -22,8 +23,19 @@ public class LoginController : ControllerBase
         _configuration = config;
     }
 
+    /// <summary>
+    /// Autentica um usuário e gera um token JWT.
+    /// </summary>
+    /// <param name="login">Credenciais de acesso (Email e Senha).</param>
+    /// <returns>Token JWT válido por 30 minutos.</returns>
+    /// <response code="200">Autenticação realizada com sucesso; retorna o token JWT.</response>
+    /// <response code="401">E-mail ou senha inválidos.</response>
+    /// <response code="500">Erro interno ao processar a autenticação.</response>
     [HttpPost]
-    public IActionResult Login(LoginViewModel login)
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(string), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(string), StatusCodes.Status500InternalServerError)]
+    public IActionResult Login([FromBody] LoginViewModel login)
     {
         try
         {
@@ -48,7 +60,7 @@ public class LoginController : ControllerBase
                 issuer: _configuration["Jwt:Emissor"],
                 audience: _configuration["Jwt:Audiencia"],
                 claims: claims,
-                expires: DateTime.Now.AddMinutes(30),
+                expires: DateTime.UtcNow.AddMinutes(30),
                 signingCredentials: credenciais
             );
 
