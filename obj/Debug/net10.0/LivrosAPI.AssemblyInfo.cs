@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LivrosAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2f18286741790b85f8f5008ce333ae54a620e215")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+823c5ec0728a0b94ca20de48a80b0740df41568f")]
 [assembly: System.Reflection.AssemblyProductAttribute("LivrosAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LivrosAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
